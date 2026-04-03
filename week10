@@ -1,0 +1,332 @@
+import java.util.Scanner;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.FileNotFoundException;
+import java.util.Date;
+import java.io.PrintWriter;
+
+//problem 1
+
+//public class w10lab2 {
+//    public static void main(String [] args){
+//        Scanner sc = new Scanner (System.in);
+//        while (true){
+//            try {
+//                System.out.print("Enter first number ( or 'exist'): ");
+//                String firstInput = sc.nextLine();
+//                if (firstInput.equalsIgnoreCase("exist")){
+//                    System.out.println("Goodbye");
+//                    break;
+//                }
+//                int num1 = Integer.parseInt(firstInput);
+//                System.out.print("Enter second number: ");
+//                String secondInput = sc.nextLine();
+//                int num2 = Integer.parseInt(secondInput);
+//                int result = num1/num2;
+//
+//                System.out.println("Result: " + num1 + " / " + num2 + " = " + result);
+//
+//
+//            } catch (ArithmeticException e){
+//                System.out.println("Error : Cannot divide by zero ");
+//                System.out.println("Try agan.");
+//
+//            } catch (NumberFormatException e) {
+//                System.out.println("Error : Please enter valid integers only. ");
+//                System.out.println("Try again. ");
+//            }
+//        }
+//        sc.close();
+//    }
+//
+//}
+
+// problem  2
+
+//class InsufficientFundsException extends Exception {
+//
+//    public InsufficientFundsException(double shortfall) {
+//        super("Insufficient funds You are short by $" + String.format("%.2f",shortfall));
+//    }
+//}
+//class BankAccount {
+//    private double balance;
+//    public BankAccount(double balance) {
+//        this.balance= balance;
+//    }
+//
+//    public void withdraw(double amount) throws InsufficientFundsException {
+//        if (amount > balance) {
+//            double shortfall = amount - balance;
+//            throw new InsufficientFundsException(shortfall);
+//        }
+//        balance -= amount;
+//        System.out.println("Withdrew $" + String.format("%.2f", amount) +
+//                ". Remaining balance: $" + String.format("%.2f", balance));
+//    }
+//}
+//
+//public class w10lab2 {
+//    public static void main(String[] args) {
+//        BankAccount account = new BankAccount(500);
+//        System.out.println("Balance: $500.00");
+//        try {
+//            account.withdraw(200);
+//        } catch (InsufficientFundsException e) {
+//            System.out.println(e.getMessage());
+//        }
+//        try {
+//            account.withdraw(400);
+//        } catch (InsufficientFundsException e) {
+//            System.out.println(e.getMessage());
+//        }
+//        try {
+//            account.withdraw(100);
+//        } catch (InsufficientFundsException e) {
+//            System.out.println(e.getMessage());
+//        }
+//    }
+//}
+
+//Problem 3
+
+//public class w10lab2 {
+//    public static void main(String[] args) {
+//        File file = new File("students.txt");
+//        if (file.exists()) {
+//            System.out.println("warning:File already exists. It will be overwritten");
+//        }
+//        try (FileWriter writer = new FileWriter(file)) {
+//            writer.write("Ali Ikromov 3.85 Computer Science\n");
+//            writer.write("professor Khudoyor 3.50 Matematics\n");
+//            writer.write("Professor Simone 3.45 Physics\n");
+//            writer.write("Professor Nuriyabonu 3.70 ACS\n");
+//            writer.write("Professor Pinto 3.60 Calculus\n");
+//            System.out.println("File written successfully.");
+//
+//        } catch (IOException e) {
+//            System.out.println("Error writing file.");
+//        }
+//        int count = 0;
+//        try (Scanner sc = new Scanner(file)) {
+//            System.out.printf("\n%-20s %-10s %-20s\n","Name","GPA","Major");
+//            while (sc.hasNextLine()) {
+//                String line = sc.nextLine();
+//                String[] parts = line.split(" ");
+//
+//                String firstName = parts[0];
+//                String lastName = parts[1];
+//                String gpa = parts[2];
+//
+//                String major = "";
+//                for (int i = 3; i < parts.length; i++) {
+//                    major += parts[i] + " ";
+//                }
+//
+//                String fullName = firstName + " " + lastName;
+//
+//                System.out.printf("%-20s %-10s %-20s\n",
+//                        fullName, gpa, major.trim());
+//                count++;
+//            }
+//            System.out.println("Total students: " + count);
+//
+//        } catch (FileNotFoundException e) {
+//            System.out.println("Error: studentstxt filenot found");
+//        }
+//    }
+//}
+
+//Problem 4
+
+//public class w10lab2 {
+//    public static void writeLog(String filename, String message) {
+//        PrintWriter writer = null;
+//        try {
+//            writer = new PrintWriter(new FileWriter(filename, true));
+//            writer.println(new Date() + " - " + message);
+//            throw new RuntimeException("Simulated write error");
+//        } catch (IOException e) {
+//            System.out.println("File error occurred");
+//        } finally {
+//            if (writer != null) {
+//                writer.close();
+//                System.out.println("Logger closed");
+//            }
+//        }
+//    }
+//    public static void main(String[] args) {
+//        try {
+//            writeLog("log.txt", "This is log message");
+//        } catch (RuntimeException e) {
+//            System.out.println("Error:" + e.getMessage());
+//        }
+//    }
+//}
+
+//problem 5
+
+//abstract class Shape {
+//    String color;
+//    Shape(String color) {
+//        this.color = color;
+//    }
+//    abstract double getArea();
+//    abstract double getPerimeter();
+//    void displayInfo() {
+//        System.out.println(
+//                getClass().getSimpleName() +
+//                        "Color: " + color +
+//                        "Area: " + getArea() +
+//                        "Perimeter: " + getPerimeter()
+//        );
+//    }
+//}
+//class Circle extends Shape {
+//    double radius;
+//    Circle(String color, double radius) {
+//        super(color);
+//        this.radius = radius;
+//    }
+//    double getArea() {
+//        return Math.PI * radius * radius;
+//    }
+//    double getPerimeter() {
+//        return 2 * Math.PI * radius;
+//    }
+//}
+//class Rectangle extends Shape {
+//    double width, height;
+//    Rectangle(String color, double width, double height) {
+//        super(color);
+//        this.width= width;
+//        this.height =height;
+//    }
+//    double getArea() {
+//        return width*height;
+//    }
+//    double getPerimeter() {
+//        return 2*(width + height);
+//    }
+//}
+//class Triangle extends Shape {
+//    double a, b, c;
+//    Triangle(String color, double a, double b, double c) {
+//        super(color);
+//        this.a = a;
+//        this.b = b;
+//        this.c = c;
+//    }
+//    double getPerimeter() {
+//        return a + b + c;
+//    }
+//    double getArea() {
+//        double s = getPerimeter() / 2;
+//        return Math.sqrt(s * (s - a) * (s - b) * (s - c));
+//    }
+//}
+//public class w10lab2 {
+//    static Shape findLargest(Shape[] shapes) {
+//        Shape largest = shapes[0];
+//        for (int i = 1; i < shapes.length; i++) {
+//            if (shapes[i].getArea() > largest.getArea()) {
+//                largest = shapes[i];
+//            }
+//        }
+//        return largest;
+//    }
+//    public static void main(String[] args) {
+//        Shape[] shapes = new Shape[6];
+//        shapes[0] = new Circle("Red", 3);
+//        shapes[1] = new Rectangle("Blue", 4, 5);
+//        shapes[2] = new Triangle("Green", 3, 4, 5);
+//        shapes[3] = new Circle("Yellow", 2);
+//        shapes[4] = new Rectangle("Black", 6, 2);
+//        shapes[5] = new Triangle("White", 5, 5, 6);
+//
+//        double totalArea = 0;
+//        for (Shape s : shapes) {
+//            s.displayInfo();
+//            totalArea += s.getArea();
+//        }
+//        Shape largest = findLargest(shapes);
+//        System.out.println("\nlargest Area Shape:");
+//        largest.displayInfo();
+//        System.out.println("\ntotal Area: " + totalArea);
+//    }
+//}
+
+// problem 6
+
+//interface Printable {
+//    void print();
+//}
+//interface Taxable {
+//    double TAX_RATE = 0.12;
+//    double calculateTax();
+//}
+//class Product implements Printable {
+//    protected String name;
+//    protected double price;
+//    public Product(String name, double price) {
+//        this.name = name;
+//        this.price = price;
+//    }
+//
+//    public void print() {
+//        System.out.println("Product: " + name + " | Price: $" + String.format("%.2f", price));
+//    }
+//}
+//class TaxableProduct extends Product implements Taxable {
+//    protected String downloadUrl;
+//    public TaxableProduct(String name, double price) {
+//        super(name, price);
+//    }
+//    public double calculateTax() {
+//        return price * TAX_RATE;
+//    }
+//    public void print() {
+//        double tax = calculateTax();
+//        double totalPrice = price + tax;
+//        System.out.println("Taxable Product: " + name +
+//                "Price: $" + String.format("%.2f", price) +
+//                "Tax: $" + String.format("%.2f", tax) +
+//                "Total: $" + String.format("%.2f", totalPrice));
+//    }
+//}
+//class DigitalProduct extends TaxableProduct {
+//    public DigitalProduct(String name, double price, String downloadUrl) {
+//        super(name, price);
+//        this.downloadUrl = downloadUrl;
+//    }
+//    public void print() {
+//        double tax = calculateTax();
+//        double totalPrice = price + tax;
+//        System.out.println("Digital Product: " + name +
+//                "Price: $" + String.format("%.2f", price) +
+//                "Tax: $" + String.format("%.2f", tax) +
+//                "Total: $" + String.format("%.2f", totalPrice) +
+//                "Download URL: " + downloadUrl);
+//    }
+//}
+//public class w10lab2 {
+//    public static void main(String[] args) {
+//        Printable[] store = new Printable[6];
+//        store[0] = new Product("Book", 20.0);
+//        store[1] = new TaxableProduct("Laptop", 1000.0);
+//        store[2] = new DigitalProduct("Ebook", 15.0, "www.download.com/ebook");
+//        store[3] = new Product("Pen", 2.5);
+//        store[4] = new TaxableProduct("Smartphone", 800.0);
+//        store[5] = new DigitalProduct("Music Album", 10.0, "www.download.com/music");
+//        double totalTax = 0;
+//        for (Printable item : store) {
+//            item.print();
+//            if (item instanceof Taxable) {
+//                totalTax += ((Taxable) item).calculateTax();
+//            }
+//        }
+//        System.out.println("\nTotal tax collected: $" + String.format("%.2f", totalTax));
+//    }
+//}
+
